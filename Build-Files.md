@@ -61,7 +61,7 @@ These are supplied to help customize a build
 * `version_le(X, Y)` uses `sort` to determine if X < Y
 * `version_lt(X, Y)` uses `sort` to determine if X <= Y
 * `version_ge(X, Y)` uses `sort` to determine if X >= Y
-* `install-init.d` calls `src_install-1` of `sys-boot/blfs-bootscripts` which allows you to add init.d scripts found within the blfs bootscripts archive via: `install-init.d PKG` 
+* `install-init.d` calls `src_install install-PKG` of `sys-boot/blfs-bootscripts` which allows you to add init.d scripts found within the blfs bootscripts archive via: `install-init.d PKG` 
 
 ## Method overrides
 These methods maybe overridden to customize behaviors.
