@@ -1,38 +1,38 @@
 A Build file is quite simply a structured script which has functions/methods which are triggered at various stages of the fetch, unpack, patch, configure, compile, test, install, post install and uninstall steps.
 Most should be self explanatory and most also have defaults which should work for the majority of packages.
-At minimum a SRC_URI variable needs to be set.
-A basic template.build file may be found in spkg-tools
+At minimum a `SRC_URI` variable needs to be set.
+A basic `template.build` file may be found in `spkg-tools`
 
 ## Environment Variables
 These are auto-set by spkg and should never be modified within build files.
-* PKG - PKG_CAT/PKG_NAME-PKG_VR
-* PKG_BLD - location of the build file
-* PKG_CAT - package categeory
-* PKG_NAME - package name
-* PKG_VER - package version
-* PKG_REV - package revision
-* PKG_VR - package version-revision (ex: 1.0-r1)
-* BUILD_PATH - defaults to WORKDIR_BASE/PKG_NAME
-* D - Install Destination this is where we’ll be snapshotting which files are installed and creating the archive of.
-* O_VER - current installed version.
-* PKG_FLAGS - example: PKG_CAT/PKG_NAME[PKG_FLAGS,LIST] currently being used within the bootstrap sets to enable special behavior. See spkg-sets/bootstrap for a better example.
-* ENABLE_TESTS - [ 0 | 1 ] if set to 1 we will be running src_test immediately following a src_compile
-* WORKDIR_BASE - directory where all packages are built.
-* ROOT - directory to install the files within. (Default: /)
-* VERIFY_SIG - [ 0 | 1 ] if set to 1, spkg will attempt to verify a PGP signature (code currently disabled)
+* `PKG` - `PKG_CAT/PKG_NAME-PKG_VR`
+* `PKG_BLD` - location of the build file
+* `PKG_CAT` - package categeory
+* `PKG_NAME` - package name
+* `PKG_VER` - package version
+* `PKG_REV` - package revision
+* `PKG_VR` - package version-revision (ex: 1.0-r1)
+* `BUILD_PATH` - defaults to `WORKDIR_BASE/PKG_NAME`
+* `D` - Install Destination this is where we’ll be snapshotting which files are installed and creating the archive of.
+* `O_VER` - current installed version.
+* `PKG_FLAGS` - example: `PKG_CAT/PKG_NAME[PKG_FLAGS,LIST]` currently being used within the bootstrap sets to enable special behavior. See `spkg-sets/bootstrap` for a better example.
+* `ENABLE_TESTS` - [ 0 | 1 ] if set to 1 we will be running `src_test`; `src_compile`
+* `WORKDIR_BASE` - directory where all packages are built.
+* `ROOT` - directory to install the files within. (Default: `/`)
+* `VERIFY_SIG` - [ 0 | 1 ] if set to 1, spkg will attempt to verify a PGP signature (code currently disabled)
 
 ## Variables
-* HOMEPAGE - Homepage of the package
-* DESCRIPTION - A brief description of what the package is
-* LICENSE - All known licenses found within the package.
-* SRC_URI - an array of URLs of source files, only the 1st in the list will be automatically unpacked by default
-* PATCHES - An array of URLs of .patch or .diff files to be applied to the source
-* DEPS - a list of PKG_CAT/PKG_NAME pairs which are dynamically linked to the package, devs may auto-add these via the —-buildbdeps option.
-* BDEPS - A list of Building dependencies required to be installed at compile time
-* RDEPS - A list of Runtime dependencies not required at build-time, but required to be installed to run the package.
-* BUILD_SEPERATE_DIR - Set to yes or no (default no)
-* B - The directory to cd into after an unpack is done.
-* TEST - used as `make $TEST` most often packages use `make check` to test, but some also use `make test` use this to configure how src_test is ran. (default: check)
+* `HOMEPAGE` - Homepage of the package
+* `DESCRIPTION` - A brief description of what the package is
+* `LICENSE` - All known licenses found within the package.
+* `SRC_URI` - an array of URLs of source files, only the 1st in the list will be automatically unpacked by default
+* `PATCHES` - An array of URLs of `.patch` or `.diff` files to be applied to the source
+* `DEPS` - a list of `PKG_CAT/PKG_NAME` pairs which are dynamically linked to the package, devs may auto-add these via the `—-buildbdeps` option.
+* `BDEPS` - A list of Building dependencies required to be installed at compile time
+* `RDEPS` - A list of Runtime dependencies not required at build-time, but required to be installed to run the package.
+* `BUILD_SEPERATE_DIR` - Set to `yes` or `no` (default `no`)
+* `B` - The directory to cd into after an unpack is done.
+* `TEST` - used as `make $TEST` most often packages use `make check` to test, but some also use `make test` use this to configure how `src_test` is ran. (default: `check`)
 
 ## Helper Methods
 These are supplied to help customize a build
@@ -66,11 +66,11 @@ These are supplied to help customize a build
 
 ## Method overrides
 These methods maybe overridden to customize behaviors.
-* src_unpack - Allows you to customize how a package is unpacked if the default unpack is insufficient.
-* src_prepare - Allows you to override how a package is prepared prior to a src_configure. prepare_default runs src_unpack followed by src_patch
-* src_patch - Allows you to override how a package is patched. Useful for unpacking patch archives, and selecting a few from it, or accommodating spatches/spatch flaws of not being able to handle -p# other than 1.
-* src_configure - Allows you to override how a package is configured. configure_default can be ran within to run configuration commands in addition to the default
-* src_compile - Allows you to override how a package is compiled. compile_default maybe ran with any switches you’d like to pass to ‘make’ or ‘ninja’
+* `src_unpack` - Allows you to customize how a package is unpacked if the default `unpack` is insufficient.
+* `src_prepare` - Allows you to override how a package is prepared prior to a `src_configure`. `prepare_default` runs `src_unpack`; `src_patch`
+* `src_patch` - Allows you to override how a package is patched. Useful for unpacking patch archives, and selecting a few from it, or accommodating spatches/spatch flaws of not being able to handle -p# other than 1.
+* `src_configure` - Allows you to override how a package is configured. `configure_default` can be ran within to run configuration commands in addition to the default
+* `src_compile` - Allows you to override how a package is compiled. `compile_default` maybe ran with any switches you’d like to pass to ‘make’ or ‘ninja’
 * `src_test` - Allows you to override how a package is tested. `test_default` maybe ran in addition to any extra test commands.
 * `src_install` - Allows you to override how a package is installed. `install_default` maybe ran with any switches you’d like to pass to a `make install` or `ninja install`
 * `post_install` - Allows you to add commands to be ran after installation.
@@ -85,4 +85,13 @@ These methods maybe overridden to customize behaviors.
 ### install_default
 
 ## Build ENV
-`setBuildENV`
+`setBuildENV(configure-tool, compile-tool)` sets up a default build environment.
+### configure-tool
+`CONF_FLAGS` maybe used to override the defaults switches while still preserving the rest of the defaults. (Auto only)
+* auto - runs `configure` with `—-prefix=/usr —-disable-static —-enable-shared —-docdir=/usr/share/doc/PKG_NAME-PKG_VR`
+** while bootstrapping it adds `—-host=HOST_TGT`
+* cmake - runs `cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/PKG_NAME_PKG_VR`
+* meson - runs `meson setup —-prefix=/usr —-buildtype=release`
+### compile-tool
+* make - runs `make MAKEOPTS`
+* ninja - runs `ninja`
