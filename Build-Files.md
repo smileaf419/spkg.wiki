@@ -54,15 +54,14 @@ These are supplied to help customize a build
 * `checkinlist(variable-to-check, what-to-check)` - useful to check a space separated list for an option.
 * `checkKernelConfig(CONFIG, ENABLED[0|1], OUTPUT_DIALOG)` - Kernel Config option, If the option needs to be enabled as either M or Y, the dialog to output. Checks `/proc/config.gz` and `/usr/src/linux/.config`
 * `addUser` checks for a user within `/etc/passwd` if not found `useradd` is called, otherwise if it is found a `usermod` is called.
-* `addGroup`
-* `delUser`
-* `delGroup`
-* `install-init.d`
-* `version_gt`
-* `version_le`
-* `version_lt`
-* `version_ge`
-
+* `addGroup` checks for a group within `/etc/group` if not found `groupadd is called, otherwise if it is found a `groupmod` is called.
+* `delUser` calls `userdel` if the user exists within `/etc/passwd`
+* `delGroup` calls `groupdel` if the group exists within `/etc/group`
+* `version_gt(X, Y)` uses `sort` to determine if X > Y
+* `version_le(X, Y)` uses `sort` to determine if X < Y
+* `version_lt(X, Y)` uses `sort` to determine if X <= Y
+* `version_ge(X, Y)` uses `sort` to determine if X >= Y
+* `install-init.d` calls `src_install-1` of `sys-boot/blfs-bootscripts` which allows you to add init.d scripts found within the blfs bootscripts archive via: `install-init.d PKG` 
 
 ## Method overrides
 These methods maybe overridden to customize behaviors.
