@@ -4,7 +4,7 @@ At minimum a `SRC_URI` variable needs to be set.
 A basic `template.build` file may be found in `spkg-tools`
 
 ## Environment Variables
-These are auto-set by spkg and should never be modified within build files.
+These are auto-set by spkg and should ***never*** be modified within build files.
 * `PKG` - `PKG_CAT/PKG_NAME-PKG_VR`
 * `PKG_BLD` - location of the build file
 * `PKG_CAT` - package categeory
@@ -80,9 +80,23 @@ These methods maybe overridden to customize behaviors.
 
 ## *_default methods
 ### configure_default
+* Default host targets set to:
+`HOST_TGT : x86_64-pc-linux-gnu`
+`HOST_TGT32 : i686-pc-linux-gnu`
+`HOST_TGTx32 : x86_64-pc-linux-gnux32`
+> None are currently set within any configure-tool. Each are available to be overridden.
+* If `BUILD_SEPERATE_DIR` is set to yes a `build` directory is created and appropriate paths are altered within `configure`, `meson` and `cmake`
+* additional configure switches maybe passed directly to `configure_default`
+> A default list of CONF_FLAGS maybe found below.
 ### compile_default
+* `MAKEOPTS` from `/etc/spkg.conf` is passed to `make`
+* Additional compile switches maybe passed directly to `compile_default`
 ### test_default
+* `make MAKEOPTS $@ TEST` is ran where `MAKEOPTS` is from `/etc/spkg.conf` and TEST has a default of `check`
+* `ninja test` is ran where the Build ENV’s compile-tool is set to `ninja`
 ### install_default
+* `make DESTDIR=“D/ROOT” $@ install` is ran when Build ENV set to `make`
+* `DESTDIR=“D/ROOT” ninja install` is ran when Build ENV set to `ninja`
 
 ## Build ENV
 `setBuildENV(configure-tool, compile-tool)` sets up a default build environment.
