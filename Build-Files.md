@@ -12,6 +12,7 @@ These are auto-set by spkg and should ***never*** be modified within build files
 * `PKG_VER` - package version
 * `PKG_REV` - package revision
 * `PKG_VR` - package version-revision (ex: 1.0-r1)
+* `PKG_NVR` - package name-version-revision (ex: package-1.0-r1)
 * `BUILD_PATH` - defaults to `WORKDIR_BASE/PKG_NAME`
 * `D` - Install Destination this is where we’ll be snapshotting which files are installed and creating the archive of.
 * `O_VER` - current installed version.
@@ -103,10 +104,10 @@ These methods maybe overridden to customize behaviors.
 ## Build ENV
 `setBuildENV(configure-tool, compile-tool)` sets up a default build environment.
 ### configure-tool
-`CONF_FLAGS` maybe used to override the defaults switches while still preserving the rest of the defaults. (Auto only)
-* auto - runs `configure` with `—-prefix=/usr —-disable-static —-enable-shared —-docdir=/usr/share/doc/PKG_NAME-PKG_VR`
+`CONF_FLAGS` maybe used to override the defaults switches while still preserving the rest of the defaults.
+* auto - runs `configure` with `—-prefix=/usr —-disable-static —-enable-shared —-docdir=/usr/share/doc/PKG_NVR`
 ** while bootstrapping it adds `—-host=HOST_TGT`
-* cmake - runs `cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/PKG_NAME_PKG_VR`
+* cmake - runs `cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_DOCDIR=/usr/share/doc/PKG_NVR`
 * meson - runs `meson setup —-prefix=/usr —-buildtype=release`
 ### compile-tool
 * make - runs `make MAKEOPTS`
