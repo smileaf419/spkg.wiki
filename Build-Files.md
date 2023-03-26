@@ -79,7 +79,7 @@ These methods maybe overridden to customize behaviors.
 * `post_install` - Allows you to add commands to be ran after installation.
 * `src_uninstall` - Allows you to add commands to be ran before an explicit uninstall (not ran during an upgrade)
 * `src_post_uninstall` - Allows you to add commands to be ran after an explicit uninstall (not ran during an upgrade)
-* `bootstrap` - default calls `configure_default; compile_default; install_default`
+* `bootstrap` - default calls `configure_default; compile_default; install_default`. This method is called from bootstrap_default
 
 ## *_default methods
 ### configure_default
@@ -100,6 +100,12 @@ These methods maybe overridden to customize behaviors.
 ### install_default
 * `make DESTDIR=“D/ROOT” $@ install` is ran when Build ENV set to `make`
 * `DESTDIR=“D/ROOT” ninja install` is ran when Build ENV set to `ninja`
+### bootstrap_default
+* `umask 022; set +h`
+* A `HOST_TGT` `HOST_TGT32` `HOST_TGTX32` are set to use a *-leaf-linux-gnu.
+* `PATH is set to include ROOT/tools/bin in the front.
+* CONFIG_SITE is set to ROOT/usr/share/config.site
+* then a `bootstrap` is called.
 
 ## Build ENV
 `setBuildENV(configure-tool, compile-tool)` sets up a default build environment.
