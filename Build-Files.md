@@ -40,11 +40,14 @@ These are supplied to help customize a build
 * `unpack` - handles .tar.*, .tgz and .zip extensions.
 * `die` - Print an error message and end.
 * `inform` - Prints an information message now, and adds it to `/tmp/inform.log` which will be outputted again at the end when spkg is done.
-* `spatch` - handles gz, xz and bz2 compressed patches using `-Np1` options.
+* `spatch` - handles gz, xz and bz2 compressed patches using `-Np1` options. Accepts an optional set of options: spatch /patch/file -options
 * `spatches` - Allows selecting a directory or a tar archive.
-* `filter-flags` - removes options from `CFLAGS` `CXXFLAGS` and `CPPFLAGS`. (Does not currently support removing multiple flags)
+* `filter-flags` - removes options from `CFLAGS` `CXXFLAGS` and `CPPFLAGS`.
 * `append-ldflags` - Adds flags to `LDFLAGS`
-* `append-flags` - Adds flags to `CFLAGS` `CXXFLAGS` and `CPPFLAGS`
+* `append-cflags` - Adds flags to `CFLAGS`
+* `append-cxxflags` - Adds flags to `CXXFLAGS`
+* `append-flags` - calls `append-cppflags`
+* `append-cppflags` - Adds flags to `CPPFLAGS`
 * `getinstalledversion(PKG_NAME)` - returns the installed version.
 * `getMajorVer` - ex: 1.2.3 would return 1
 * `getMinorVer` - ex: 1.2.3 would return 2
