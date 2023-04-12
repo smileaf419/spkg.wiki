@@ -21,6 +21,7 @@ These are auto-set by spkg and should ***never*** be modified within build files
 * `WORKDIR_BASE` - directory where all packages are built.
 * `ROOT` - directory to install the files within. (Default: `/`)
 * `VERIFY_SIG` - [ 0 | 1 ] if set to 1, spkg will attempt to verify a PGP signature (code currently disabled)
+* `LENTRY` - A fully qualified list entry. Example: =category/package-1.0-r1:0[flag]
 
 ## Variables
 * `HOMEPAGE` - Homepage of the package
@@ -47,9 +48,19 @@ These are supplied to help customize a build
 * `append-ldflags` - Adds flags to `LDFLAGS`
 * `append-cflags` - Adds flags to `CFLAGS`
 * `append-cxxflags` - Adds flags to `CXXFLAGS`
-* `append-flags` - calls `append-cppflags`
 * `append-cppflags` - Adds flags to `CPPFLAGS`
-* `getinstalledversion(PKG_NAME)` - returns the installed version.
+* `Installed-getPkg` `DB-getPkg` - takes a LENTRY or lesser qualified. Returns a list of matching packages in a PKG_CAT/PKG_NAME/PKG_VR/PKG_SLOT/PKG_FLAGS form.
+* `Installed-getPkgList` `DB-getPkgList` - Returns a list of matching .build files
+* `filterArch` - takes a list from *-getPkgList and returns matching files
+* `filterSlot` - takes a list from *-getPkgList and returns matching files
+* `getData` - Accepts a *-getPkg and a position. Returns the data within the position.
+> * `getCategory` - accepts a *-getPkg, returns the category.
+> * `getName` - accepts a *-getPkg, returns the Package Name.
+> * `getVersion` - accepts a *-getPkg, returns the Version.
+> * `getVerRev` - accepts a *-getPkg, returns the Version with revision (if set)
+> * `getRevision` - accepts a *-getPkg, returns the Revision, or 0 not not set.
+> * `getSlot` - accepts a *-getPkg, returns the Slot.
+> * `getFlags` - accepts a *-getPkg, returns the Flags.
 * `getMajorVer` - ex: 1.2.3 would return 1
 * `getMinorVer` - ex: 1.2.3 would return 2
 * `getMicroVer` - ex: 1.2.3 would return 3
