@@ -18,7 +18,9 @@ My approach’s focus will be to use as little helper methods as possible while 
 The package manager itself should allow for most tasks to be done for the user without needing much maintenance or several options. Simplistic is key, a package manager shouldn’t require the user to do much of anything other than decide what they want installed or uninstall.
 
 ### Usage
-Usage: /sbin/spkg [Arguments] [package]
+<code>Usage: /sbin/spkg [Arguments] [package | @set]
+ @set can be any of: @all @system @world
+  see spkg-sets, for a complete listing.
  Modes (Default: Install)
   --search, -s         Search and list package information.
   --uninstall, -u      uninstall package.
@@ -27,10 +29,12 @@ Usage: /sbin/spkg [Arguments] [package]
   --rebuildPerlMods    Rebuilds all Perl Modules.
   --buildKernel        Builds a new kernel
   --deepClean, -D      Compares the charts of the world file and packages installed.
-  --sync               syncs the package database via: git pull
+  --sync               Syncs the package database via: git pull
+  --preserved          Checks for and initiates a rebuild of all packages requiring a rebuild.
+  --resume             Continues where we left off.
  Developer Options
   --buildbdeps         Updates .build files setting DEPS/BDEPS/RDEPS.
-  --updatesha1         Creates or updates sha1sum for all packages.
+  --updatesha1 [pkg]   Creates or updates sha1sum for the given package.
   --bootstrap [path]   Generates a new install at [path]
   --debug              Shows all commands as they are being ran
  Optional Arguments
@@ -50,4 +54,4 @@ Usage: /sbin/spkg [Arguments] [package]
   --disable-tests      Disables package specific tests. (Default)
   --logdir, -l [file]  Set the Log Directory (default: /var/log/spkg)
   --verbose, -v        Make the output more verbose. (add another for extra)
-  --help, -h           This Help Message.
+  --help, -h           This Help Message.</code>
