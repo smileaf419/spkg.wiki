@@ -37,7 +37,7 @@ On my 15yr old system, Stage 1, took ~73mins without download time.
 ### Stage 2, Installing Temporary Tools
 Once your basic environment is setup, we’ll need to install our tools to finalize our system.
 
-First however we’ll need to chroot into our new system the 1st stage installed a chroot.sh script:
+First however we’ll need to chroot into our new system. The 1st stage installed a `chroot.sh` script:
 
 `chroot /mnt/leaf/chroot.sh`
 
