@@ -46,12 +46,14 @@ And install our tools used to build the rest of the system.
 
 `spkg @temptools`
 
-> On my system this process took about 15mins.
+> On my system this took about 15mins.
 
 ### Stage 3, Installing the Basic System
 Finally we need to finish installing the rest of our system
 
 `spkg -e @basicsystem`
+
+> On my system this took about 112 mins.
 
 ### Finalizing the system
 To finish the system there are a few finishing touches we need to do, namely setup a timezone and install our boot loader and kernel to boot into.
