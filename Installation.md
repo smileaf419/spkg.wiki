@@ -83,7 +83,7 @@ This will compile the kernel and install it into our /boot and run grub-mkconfig
 
 > Likewise modules installed in /lib/modules via kernels are not removed.
 
-### Going forward
+## Going forward
 At this point edit the /etc/spkg.conf and add a few options to your USE and run: `spkg @system`
 
 To update your system run:
