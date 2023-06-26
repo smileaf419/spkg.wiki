@@ -40,7 +40,6 @@ The package manager itself should allow for most tasks to be done for the user w
  Optional Arguments
   --silentBuild, -Q    Hides all build output.
   --user [username]    Runs all build file commands as [username]
-  --testUsr [username] Runs all build file test commands as [username]
   --oneshot, -1        Omits adding any package requested to the world file.
   --empty, -e          Assumes an empty world file
   --update, -U         Finds all updates for all installed packages.
