@@ -6,6 +6,7 @@ Discussion: https://github.com/smileaf419/spkg/discussions/23
 2. Package must not conflict with any existing stable packages.
 > Example: Linux Kernel 6.3 changed API causing ZFS to fail. This would keep the 6.3 branch unstable until a fix is released.
 3. Give the community 1-2 week(s) to report bugs.
+4. Security fix release
 
 # When to add a revision or increment it
 Discussion: https://github.com/smileaf419/spkg/discussions/25
