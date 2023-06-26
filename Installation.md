@@ -40,7 +40,7 @@ Once your basic environment is setup, we’ll need to install our tools to final
 
 First however we’ll need to chroot into our new system. The 1st stage installed a `chroot.sh` script:
 
-`chroot /mnt/leaf/chroot.sh`
+`/mnt/leaf/chroot.sh`
 
 And install our tools used to build the rest of the system.
 
