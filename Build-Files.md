@@ -1,7 +1,7 @@
 A Build file is quite simply a structured script which has functions/methods which are triggered at various stages of the fetch, unpack, patch, configure, compile, test, install, post install and uninstall steps.
 Most should be self explanatory and most also have defaults which should work for the majority of packages.
 At minimum a `SRC_URI` variable needs to be set.
-A basic `template.build` file may be found in `spkg-tools`
+A basic `template.build` file may be found in `spkg/etc`
 
 ## Environment Variables
 These are auto-set by spkg and should ***never*** be modified within build files.
