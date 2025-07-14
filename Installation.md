@@ -32,28 +32,11 @@ If you choose to use ext4 for your /:
 ### Stage 1, Bootstrapping
 A new system needs to be built so we initiate it via:
 `spkg --bootstrap /mnt/leaf`
-
-> On my 15yr old system, Stage 1, took ~73mins without download time.
-
-### Stage 2, Installing Temporary Tools
-Once your basic environment is setup, we’ll need to install our tools to finalize our system.
-
-First however we’ll need to chroot into our new system. The 1st stage installed a `chroot.sh` script:
-
-`/mnt/leaf/chroot.sh`
-
-And install our tools used to build the rest of the system.
-
-`spkg @temptools`
-
-> On my system this took about 15mins.
-
-### Stage 3, Installing the Basic System
-Finally we need to finish installing the rest of our system
-
-`spkg -e @basicsystem`
-
-> On my system this took about 112 mins.
+This process is done in 4 parts and each stage can be specifically called via --b1, --b2, --b3, --b4
+1. Compiling a Cross-Toolchain & Temporary Tools 
+2. Setting up the final system's directories and downloading required files
+3. Chroot into our temp environment and building more temporary tools
+4. Still within our chroot environment, rebuilding everything to finalize the system.
 
 ### Finalizing the system
 To finish the system there are a few finishing touches we need to do, namely setup a timezone and install our boot loader and kernel to boot into.
